@@ -4,16 +4,22 @@ on:
 
 name: Continuous integration
 
+permissions: {}
+
 jobs:
   test:
     name: Test suite
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     strategy:
       matrix:
         compiler: [gcc, clang]
       fail-fast: false
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
         name: Checkout
       - run: |
           sudo apt-get update
@@ -25,9 +31,13 @@ jobs:
 
   fmt:
     name: Check formatting
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - run: |
           sudo apt-get update
           sudo apt-get -y install clang-format
