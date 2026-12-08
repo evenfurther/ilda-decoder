@@ -19,3 +19,10 @@ test('max records',
      compare_output,
      args: [ilda_max_records, files('growing_circle.records'), files('growing_circle.ild')],
      env: ['STRICT_MODE=1'])
+
+chunked_dump = executable('chunked-dump', '../ilda-dump.c',
+                          c_args: ['-DILDA_TEST_SHORT_READS'],
+                          link_with: ilda_decoder_lib)
+test('dump with short reads',
+     compare_output,
+     args: [chunked_dump, files('growing_circle.dump'), files('growing_circle.ild')])
