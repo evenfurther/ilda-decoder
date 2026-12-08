@@ -40,6 +40,7 @@ static const char *replenish(ilda_provider_t *provider, uint8_t *buffer,
       return "error while replenishing";
     if (bytes > (ssize_t)missing)
       return "too many bytes read, possible data corruption";
+    buffer += bytes;
     missing -= bytes;
   }
   return NULL;

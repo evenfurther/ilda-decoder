@@ -7,6 +7,10 @@
 #include "ilda-decoder.h"
 
 static ssize_t read_file(void *opaque, void *buffer, size_t len) {
+#ifdef ILDA_TEST_SHORT_READS
+  if (len > 3)
+    len = 3;
+#endif
   return read((int)(long)opaque, buffer, len);
 }
 
