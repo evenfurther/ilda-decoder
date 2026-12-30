@@ -90,7 +90,7 @@ const ilda_header_t *ilda_read_next_header(ilda_state_t *ilda) {
       ilda->error = "number of frames in color palette should be 0";
       return NULL;
     }
-    if (ilda->current_header.total_frames == 0) {
+    if (format_code != 2 && ilda->current_header.total_frames == 0) {
       ilda->error = "invalid number of frames in sequence";
       return NULL;
     }

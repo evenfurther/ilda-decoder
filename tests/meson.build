@@ -26,3 +26,8 @@ chunked_dump = executable('chunked-dump', '../ilda-dump.c',
 test('dump with short reads',
      compare_output,
      args: [chunked_dump, files('growing_circle.dump'), files('growing_circle.ild')])
+
+strict_total_frames = executable('strict-total-frames', 'strict-total-frames.c',
+                                 include_directories: include_directories('..'),
+                                 link_with: ilda_decoder_lib)
+test('strict total frames', strict_total_frames)
